@@ -1,7 +1,7 @@
 {
-  "tag": "2026.11.2",
-  "commit": "ff5d56b825a0fb66b03d01bc297d49e206cdaba3",
-  "version": "2026.11.2",
+  "tag": "2026.12.0",
+  "commit": "7574142344f54a1d052918c7ecb7c5172f2a7dcb",
+  "version": "2026.12.0",
   "build": 1,
   "repository": "https://github.com/home-assistant/core"
 }

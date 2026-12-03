@@ -1,0 +1,104 @@
+{
+  "package": "SynoPkgHomeAssistant",
+  "previousVersion": "2026.11.2-0001",
+  "version": "2026.12.0-0001",
+  "upstream": "2026.12.0",
+  "upstreamCommit": "7574142344f54a1d052918c7ecb7c5172f2a7dcb",
+  "image": "homeassistant/home-assistant:2026.12.0@sha256:c9919da0a62f34530d1c640e15c4ec145e86360e22c30d6c55fb59304824f6b6",
+  "imagePlatformDigest": "sha256:6bdeff76dcd53d628418b33bc58864c21cf908bedafdec045de0e9802fd431d1",
+  "cli": "0.54.18",
+  "sdk": "0.53.72",
+  "sdkChanged": true,
+  "uiChanged": false,
+  "templates": "0.44.2",
+  "goToolchain": "go1.26.10",
+  "architectures": [
+    "x86_64"
+  ],
+  "artifacts": [
+    {
+      "name": "SynoPkgHomeAssistant-2026.12.0-0001-x86_64.spk",
+      "sha256": "b1f07e81dec1dcf489520aaf38287ccd9f0b2c7c34415d5aff2d066cafd94b7f",
+      "size": 30000640
+    }
+  ],
+  "validation": {
+    "check": "passed",
+    "build": "passed",
+    "inspect": {
+      "passed": true,
+      "findings": [],
+      "dsmOk": true,
+      "releasedBaseline": "2026.11.2-0001"
+    },
+    "tests": {
+      "renderCheck": "passed",
+      "bootstrapRenderAndArchiveIntegrity": "2 passed",
+      "upgradeBuildNumberValidation": "passed",
+      "entryContract": "passed"
+    },
+    "publicScan": {
+      "status": "passed",
+      "scope": [
+        "synology/",
+        "decoded SPK members",
+        "embedded OIDC ZIP"
+      ],
+      "externalDenylist": true,
+      "unresolvedFindings": 0,
+      "npmRegistry": "https://registry.npmjs.org/"
+    },
+    "installWizard": {
+      "fields": [
+        "pkgwizard_port_gateway_https",
+        "pkgwizard_port_oidc_issuer"
+      ],
+      "sharedFolder": false
+    },
+    "gateway": {
+      "upstreamAuthPaths": [
+        "/api",
+        "/auth/token",
+        "/auth/revoke"
+      ],
+      "cliReviewWarning": "GATEWAY_BROAD_AUTH_PREFIX",
+      "ctl": false
+    },
+    "nas": {
+      "status": "passed",
+      "stage": "pre-merge",
+      "scope": [
+        "install",
+        "start",
+        "open"
+      ],
+      "device": {
+        "dsm": "7.3.2-86009",
+        "architecture": "x86_64"
+      },
+      "authentication": "direct DSM login passed using the explicit origin",
+      "packageBefore": "not-installed",
+      "installOrUpgrade": "fresh-install",
+      "installedVersion": "2026.12.0-0001",
+      "start": "running",
+      "open": "administrator reached the Home Assistant OIDC sign-in continuation page from DSM",
+      "screenshotCaptured": true,
+      "leftInstalled": true,
+      "upgradeMigrations": "not-exercised-on-fresh-install",
+      "previousAttempt": {
+        "authenticationError": {
+          "api": "SYNO.API.Auth",
+          "code": 400
+        },
+        "endpointVerified": false
+      },
+      "alternateDeviceAttempt": "install not submitted after read-only preflight timed out"
+    }
+  },
+  "approvalRetention": {
+    "cliReported": "not-required",
+    "cliReportedPermissions": "unchanged",
+    "verified": "conf/resource and conf/privilege are byte-identical to release 2026.11.2-0001",
+    "rootPrograms": []
+  }
+}

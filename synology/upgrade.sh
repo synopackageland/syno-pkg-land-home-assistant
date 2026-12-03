@@ -5,7 +5,7 @@ packaging=$(cd -- "$(dirname -- "$0")" && pwd)
 repo=$(cd -- "$packaging/.." && pwd)
 cd "$repo"
 [[ $# == 2 && $1 =~ ^v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || {
-  echo 'Usage: bash synology/upgrade.sh <[v]X.Y.Z> <increasing-build-number>' >&2; exit 2;
+  echo 'Usage: bash synology/upgrade.sh <[v]X.Y.Z> <build-number>' >&2; exit 2;
 }
 [[ $(git rev-parse --show-toplevel) == "$repo" ]] || { echo 'Run inside a source fork.' >&2; exit 2; }
 [[ -z $(git status --porcelain --untracked-files=normal) ]] || { echo 'Commit changes before upgrading.' >&2; exit 2; }
@@ -32,6 +32,7 @@ git merge --no-ff --no-edit "$commit"
 kind=$(node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(process.argv[1])).kind)' "$packaging/upstream-recipe.json")
 if [[ $kind == official-image ]]; then
   node "$packaging/update-image.mjs" "$1"
+  python3 "$packaging/scripts/render-compose.py"
 elif [[ $kind != native-source ]]; then
   echo 'Unknown upstream recipe kind.' >&2; exit 2
 fi

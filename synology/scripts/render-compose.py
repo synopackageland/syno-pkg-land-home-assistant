@@ -8,7 +8,6 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPONENT_SHA256 = 'e5badaaacaa63cfd6fe733924a05e76d75058836190398598fb24de57cd47ccd'
-IMAGE = 'homeassistant/home-assistant:2026.11.2@sha256:493a07e8f6530fc640223f4a0a5248f20a61ca2f718bb1d31efbf08a2c5ea28f'
 
 
 def render():
@@ -17,8 +16,9 @@ def render():
         raise ValueError('Component checksum mismatch')
     source = (ROOT / 'container/bootstrap.py').read_text()
     bootstrap = 'COMPONENT_ARCHIVE_BASE64 = ' + repr(base64.b64encode(component).decode()) + '\n' + source
+    image = json.loads((ROOT / 'compose.image.yaml').read_text())['services']['web']['image']
     compose = {'services': {'web': {
-        'image': IMAGE,
+        'image': image,
         'entrypoint': ['python3', '-c'], 'command': [bootstrap],
         'environment': {'TZ': 'UTC', 'PYTHONDONTWRITEBYTECODE': '1', 'TMPDIR': '/tmp'},
         'read_only': True, 'volumes': ['data:/var/tmp'],

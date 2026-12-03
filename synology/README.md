@@ -2,11 +2,9 @@
 
 ## Current package
 
-Version **2026.11.2-0001** packages Home Assistant 2026.11.2 with published
-SDK/App **0.53.25**, templates **0.40.1** and CLI **0.53.16**. It upgrades the
-official image from 2026.10.4; packaging, authentication and storage policy are
-unchanged from 2026.10.4-0009. Validation: package unit tests, check, build,
-inspect and leak scans; browser, runtime and NAS checks were not run.
+Version **2026.12.0-0001** packages Home Assistant 2026.12.0 with published
+SDK/App **0.53.72** and CLI **0.54.18**. The CLI resolves templates **0.44.2**
+through the npm lockfile. See the [changelog](CHANGELOG.md) for upstream changes.
 
 ## Mobile and native clients
 
@@ -31,10 +29,10 @@ them. Browser UI and interactive OIDC entry remain DSM-gated. `/auth/providers`
 and `/auth/login_flow` are not exceptions. Companion first-login/onboarding and
 end-to-end native-client operation remain unverified.
 
-Home Assistant 2026.11.2, packaged as `SynoPkgHomeAssistant` 2026.11.2-0001.
+Home Assistant 2026.12.0, packaged as `SynoPkgHomeAssistant` 2026.12.0-0001.
 This is a community package, not an official Home Assistant or Synology product.
 Upstream source and the official container image remain unchanged. All packaging
-lives in this directory. The official Docker Hub image is pinned by version and its multi-platform index SHA-256. The x86_64 manifest matches the official GHCR image byte for byte.
+lives in this directory. The official Docker Hub image is pinned by version and its multi-platform index SHA-256.
 
 ## Requirements and support
 
@@ -111,7 +109,8 @@ user's NAS filesystem permissions. This release enables no ctl/AI-control endpoi
 ## Build and review
 
 Use Node 22.12+ and Go 1.26.10, plus authorised access to the SDK Go module.
-Never put access tokens in this repository. SDK/App are pinned to published 0.53.25, templates to 0.40.1 and CLI to 0.53.16; source overrides are not used for release builds.
+Never put access tokens in this repository. Release builds use published SDK/App
+0.53.72 and CLI 0.54.18 with npm lockfile entries for the templates.
 
 ```sh
 cd synology
@@ -144,10 +143,12 @@ make N reach the App.
 
 Keep an `upstream` remote pointing to `https://github.com/home-assistant/core`.
 Pause repository Actions using the procedure in `docs/ci.md`, then use
-`bash synology/upgrade.sh <stable-tag> <increasing-build-number>` from a clean
+`bash synology/upgrade.sh <stable-tag> <build-number>` from a clean
 checkout with this directory's pinned CLI on PATH. The command merges the exact
 upstream tag, preserves upstream files, pins the official image in
-`compose.image.yaml`, and checks/builds the package. Review and commit the result,
+`compose.image.yaml`, renders `compose.yaml`, and checks/builds the package.
+Start at build 1 for a new upstream version and increase the build for a rebuild
+of the same version. Review and commit the result,
 repeat device acceptance, then apply the CI allowlist policy before publication.
 Upgrades are not certified by this first package release.
 

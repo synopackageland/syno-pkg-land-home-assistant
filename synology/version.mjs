@@ -6,7 +6,9 @@ const match = /^v?((?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*))$/.ex
 const file = new URL('./dsm-package.yaml', import.meta.url);
 const source = readFileSync(file, 'utf8');
 const current = /^build: (\d+)\s*$/m.exec(source);
-if (!match || !/^[1-9][0-9]{0,3}$/.test(build ?? '') || !current || Number(build) <= Number(current[1]))
-  throw new Error('Use a stable [v]X.Y.Z tag and an increasing packaging build (1–9999).');
-if (!/^version: .+$/m.test(source)) throw new Error('Missing scaffold version.');
+const currentVersion = /^version: (.+)$/m.exec(source);
+if (!match || !/^[1-9][0-9]{0,3}$/.test(build ?? '') || !current || !currentVersion)
+  throw new Error('Use a stable [v]X.Y.Z tag and a packaging build from 1 to 9999.');
+if (match[1] === currentVersion[1] ? Number(build) <= Number(current[1]) : build !== '1')
+  throw new Error('Use build 1 for a new upstream version or increase the build for the current version.');
 if (mode !== '--validate') writeFileSync(file, source.replace(/^version: .+$/m, `version: ${match[1]}`).replace(/^build: \d+\s*$/m, `build: ${Number(build)}`));

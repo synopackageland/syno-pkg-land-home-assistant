@@ -1,6 +1,6 @@
 schema: 2
 package: SynoPkgHomeAssistant
-version: 2026.11.2
+version: 2026.12.0
 build: 1
 displayname: Home Assistant
 icon: assets/icon.png
@@ -17,7 +17,7 @@ capabilities: {}
 install:
   ports: true
 compose:
-  sdk: 0.53.25
+  sdk: 0.53.72
   files: [compose.yaml, compose.image.yaml]
   host_udp: [{port: 5353, purpose: mdns}]
   services:
@@ -37,7 +37,7 @@ compose:
   network: {egress: internet}
 identity_gateway:
   upstream_auth_paths: [/api, /auth/token, /auth/revoke]
-  sdk: 0.53.25
+  sdk: 0.53.72
   mode: oidc
   access: dsm-admins
   listen: {https: 8125}
