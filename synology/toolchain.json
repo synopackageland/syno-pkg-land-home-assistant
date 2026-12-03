@@ -1,14 +1,14 @@
 {
-  "cli": "0.54.17",
+  "cli": "0.54.18",
   "templates": "0.40.1",
   "cliTemplates": "0.44.2",
-  "sdk": "0.53.25",
+  "sdk": "0.53.72",
   "sourceOverrides": false,
   "imageVersion": "2026.12.0",
   "customComponentVersion": "1.2.1",
   "network": "host",
   "package": "SynoPkgHomeAssistant",
-  "app": "0.53.25",
-  "executorTag": "executor/v0.53.6",
+  "app": "0.53.72",
+  "executorTag": "executor/v0.53.7",
   "goToolchain": "go1.26.10"
 }

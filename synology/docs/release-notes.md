@@ -12,8 +12,8 @@
 - es: Actualizar Home Assistant a 2026.12.0 con controles de persianas rediseñados, un panel de energía mejorado y 15 integraciones nuevas
 - it: Aggiornare Home Assistant alla versione 2026.12.0 con comandi delle tapparelle riprogettati, una dashboard Energia migliorata e 15 nuove integrazioni
 
-Rebuilt with CLI 0.54.17 and the official Home Assistant 2026.12.0 image,
-pinned by its multi-platform index digest. See the
+Rebuilt with CLI 0.54.18, SDK/App 0.53.72 and the official Home Assistant
+2026.12.0 image, pinned by its multi-platform index digest. See the
 [upstream release notes](https://www.home-assistant.io/blog/2026/12/02/release-202612/)
 for integration and compatibility changes.
 

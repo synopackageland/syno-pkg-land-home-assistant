@@ -3,7 +3,7 @@
 ## Current package
 
 Version **2026.12.0-0001** packages Home Assistant 2026.12.0 with published
-SDK/App **0.53.25** and CLI **0.54.17**. The CLI resolves templates **0.44.2**
+SDK/App **0.53.72** and CLI **0.54.18**. The CLI resolves templates **0.44.2**
 through the npm lockfile. See the [changelog](CHANGELOG.md) for upstream changes.
 
 ## Mobile and native clients
@@ -110,7 +110,7 @@ user's NAS filesystem permissions. This release enables no ctl/AI-control endpoi
 
 Use Node 22.12+ and Go 1.26.10, plus authorised access to the SDK Go module.
 Never put access tokens in this repository. Release builds use published SDK/App
-0.53.25 and CLI 0.54.17 with npm lockfile entries for the templates.
+0.53.72 and CLI 0.54.18 with npm lockfile entries for the templates.
 
 ```sh
 cd synology

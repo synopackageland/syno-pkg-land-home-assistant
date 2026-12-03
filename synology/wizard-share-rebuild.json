@@ -6,9 +6,9 @@
   "upstreamCommit": "7574142344f54a1d052918c7ecb7c5172f2a7dcb",
   "image": "homeassistant/home-assistant:2026.12.0@sha256:c9919da0a62f34530d1c640e15c4ec145e86360e22c30d6c55fb59304824f6b6",
   "imagePlatformDigest": "sha256:6bdeff76dcd53d628418b33bc58864c21cf908bedafdec045de0e9802fd431d1",
-  "cli": "0.54.17",
-  "sdk": "0.53.25",
-  "sdkChanged": false,
+  "cli": "0.54.18",
+  "sdk": "0.53.72",
+  "sdkChanged": true,
   "uiChanged": false,
   "templates": "0.44.2",
   "goToolchain": "go1.26.10",
@@ -18,8 +18,8 @@
   "artifacts": [
     {
       "name": "SynoPkgHomeAssistant-2026.12.0-0001-x86_64.spk",
-      "sha256": "a737d046f7b50fbce5f0fdebcf689a613e711845c1dd4a2da70be8daa87faa3e",
-      "size": 29800960
+      "sha256": "b1f07e81dec1dcf489520aaf38287ccd9f0b2c7c34415d5aff2d066cafd94b7f",
+      "size": 30000640
     }
   ],
   "validation": {
@@ -34,7 +34,8 @@
     "tests": {
       "renderCheck": "passed",
       "bootstrapRenderAndArchiveIntegrity": "2 passed",
-      "upgradeBuildNumberValidation": "passed"
+      "upgradeBuildNumberValidation": "passed",
+      "entryContract": "passed"
     },
     "publicScan": {
       "status": "passed",
@@ -64,34 +65,42 @@
       "ctl": false
     },
     "nas": {
-      "status": "blocked-before-install",
+      "stage": "pre-merge",
       "reason": "Upstream changed startup, HTTP configuration storage and Recorder migrations",
       "scope": [
         "install",
         "start",
         "open"
       ],
-      "stage": "dsm-authentication",
-      "authenticationError": {
-        "api": "SYNO.API.Auth",
-        "code": 400
+      "previousAttempt": {
+        "status": "authentication-rejected",
+        "authenticationError": {
+          "api": "SYNO.API.Auth",
+          "code": 400
+        },
+        "endpointVerified": false,
+        "installRequestSent": false
       },
-      "packageBefore": "unknown",
+      "device": {
+        "model": "RS822+",
+        "dsm": "7.4.1-90080"
+      },
+      "status": "blocked-before-install",
+      "authentication": "passed",
+      "packageReadback": "not-installed",
+      "installPreflight": "passed",
+      "installRequestSent": false,
       "installOrUpgrade": "not-run",
       "start": "not-run",
-      "open": "not-run"
+      "open": "not-run",
+      "composeProjectReadback": "timed-out",
+      "packageCenter": "desktop-returned-http-200-but-package-center-did-not-load"
     }
   },
   "approvalRetention": {
-    "cliReported": "required",
-    "cliReportedPermissions": "review-required",
-    "reportedResources": [
-      "/docker-project",
-      "/port-config",
-      "/web-config"
-    ],
-    "comparison": "The released baseline compared to itself reproduces the same CLI resource changes",
-    "verified": "conf/resource and conf/privilege are byte-identical across both SPKs",
+    "cliReported": "not-required",
+    "cliReportedPermissions": "unchanged",
+    "verified": "conf/resource and conf/privilege are byte-identical to release 2026.11.2-0001",
     "rootPrograms": []
   }
 }
