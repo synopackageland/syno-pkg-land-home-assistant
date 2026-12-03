@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026.12.0-0001
+
+- en: Update Home Assistant to 2026.12.0 with redesigned cover controls, an improved Energy dashboard and 15 new integrations
+- zh-TW: Home Assistant 更新至 2026.12.0，重新設計窗簾與車庫門控制介面、改善能源儀表板並新增 15 個整合
+- zh-CN: Home Assistant 更新至 2026.12.0，重新设计窗帘与车库门控制界面、改进能源仪表板并新增 15 个集成
+- ja: Home Assistant を 2026.12.0 に更新し、カバー操作画面を刷新、エネルギーダッシュボードを改善し、15 件の統合を追加
+- ko: Home Assistant 2026.12.0으로 업데이트해 커버 제어 화면을 개편하고 에너지 대시보드를 개선하며 새 통합 15개를 추가
+- de: Home Assistant auf 2026.12.0 aktualisieren mit überarbeiteter Steuerung für Rollläden, einem verbesserten Energie-Dashboard und 15 neuen Integrationen
+- fr: Mettre à jour Home Assistant vers 2026.12.0 avec des commandes de volets repensées, un tableau de bord Énergie amélioré et 15 nouvelles intégrations
+- es: Actualizar Home Assistant a 2026.12.0 con controles de persianas rediseñados, un panel de energía mejorado y 15 integraciones nuevas
+- it: Aggiornare Home Assistant alla versione 2026.12.0 con comandi delle tapparelle riprogettati, una dashboard Energia migliorata e 15 nuove integrazioni
+
+Rebuilt with CLI 0.54.17 and the official Home Assistant 2026.12.0 image,
+pinned by its multi-platform index digest. See the
+[upstream release notes](https://www.home-assistant.io/blog/2026/12/02/release-202612/)
+for integration and compatibility changes.
+
 ## 2026.11.2-0001: Home Assistant 2026.11.2
 
 Upgrades the official Home Assistant image from 2026.10.4 to 2026.11.2 (pinned by

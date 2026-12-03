@@ -1,6 +1,6 @@
 schema: 2
 package: SynoPkgHomeAssistant
-version: 2026.11.2
+version: 2026.12.0
 build: 1
 displayname: Home Assistant
 icon: assets/icon.png
