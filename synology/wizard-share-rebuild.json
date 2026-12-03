@@ -65,36 +65,34 @@
       "ctl": false
     },
     "nas": {
+      "status": "passed",
       "stage": "pre-merge",
-      "reason": "Upstream changed startup, HTTP configuration storage and Recorder migrations",
       "scope": [
         "install",
         "start",
         "open"
       ],
+      "device": {
+        "dsm": "7.3.2-86009",
+        "architecture": "x86_64"
+      },
+      "authentication": "direct DSM login passed using the explicit origin",
+      "packageBefore": "not-installed",
+      "installOrUpgrade": "fresh-install",
+      "installedVersion": "2026.12.0-0001",
+      "start": "running",
+      "open": "administrator reached the Home Assistant OIDC sign-in continuation page from DSM",
+      "screenshotCaptured": true,
+      "leftInstalled": true,
+      "upgradeMigrations": "not-exercised-on-fresh-install",
       "previousAttempt": {
-        "status": "authentication-rejected",
         "authenticationError": {
           "api": "SYNO.API.Auth",
           "code": 400
         },
-        "endpointVerified": false,
-        "installRequestSent": false
+        "endpointVerified": false
       },
-      "device": {
-        "model": "RS822+",
-        "dsm": "7.4.1-90080"
-      },
-      "status": "blocked-before-install",
-      "authentication": "passed",
-      "packageReadback": "not-installed",
-      "installPreflight": "passed",
-      "installRequestSent": false,
-      "installOrUpgrade": "not-run",
-      "start": "not-run",
-      "open": "not-run",
-      "composeProjectReadback": "timed-out",
-      "packageCenter": "desktop-returned-http-200-but-package-center-did-not-load"
+      "alternateDeviceAttempt": "install not submitted after read-only preflight timed out"
     }
   },
   "approvalRetention": {
