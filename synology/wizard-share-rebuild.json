@@ -64,13 +64,22 @@
       "ctl": false
     },
     "nas": {
-      "status": "pending-post-merge",
+      "status": "blocked-before-install",
       "reason": "Upstream changed startup, HTTP configuration storage and Recorder migrations",
       "scope": [
         "install",
         "start",
         "open"
-      ]
+      ],
+      "stage": "dsm-authentication",
+      "authenticationError": {
+        "api": "SYNO.API.Auth",
+        "code": 400
+      },
+      "packageBefore": "unknown",
+      "installOrUpgrade": "not-run",
+      "start": "not-run",
+      "open": "not-run"
     }
   },
   "approvalRetention": {
